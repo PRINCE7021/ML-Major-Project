@@ -231,6 +231,7 @@ with col_result:
         )
     plt.tight_layout()
     st.pyplot(fig)
+    plt.close(fig)
 
 st.divider()
 
@@ -245,7 +246,7 @@ with st.expander("📊 Model Comparison & Top Feature Drivers", expanded=expand_
                 {"Model": "Linear Regression", "R² Score": 0.9700, "MAE (Lakhs)": 19.55, "RMSE (Lakhs)": 25.48},
             ]
         )
-        st.dataframe(comparison_df, use_container_width=True, hide_index=True)
+        st.dataframe(comparison_df, width="stretch", hide_index=True)
         st.caption(
             "Random Forest Regressor (100 trees) was selected for deployment due to its highest R² score "
             "and lowest MAE/RMSE on unseen test data."
