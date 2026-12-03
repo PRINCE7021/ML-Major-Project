@@ -10,6 +10,7 @@
 ## 📌 Overview
 This capstone project implements an end-to-end Machine Learning regression pipeline to estimate residential property prices across six Navi Mumbai nodes (**Kharghar, Airoli, Vashi, Nerul, Panvel, Belapur**) based on property size, bedrooms, bathrooms, location, and age. The best-performing pipeline is serialized with `joblib` and served through an interactive **Streamlit** web application.
 
+- **GitHub Repository:** [PRINCE7021/ML-Major-Project](https://github.com/PRINCE7021/ML-Major-Project)
 - **Live App:** [Streamlit Community Cloud App](https://ml-major-project-ubezyxayqfl8txrftjbsbg.streamlit.app/)
 - **Executive Report:** [Project_Report.pdf](Project_Report.pdf)
 
@@ -63,8 +64,8 @@ ml-major-project/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/PRINCE7021/ml-major-project.git
-   cd ml-major-project
+   git clone https://github.com/PRINCE7021/ML-Major-Project.git
+   cd ML-Major-Project
    ```
 
 2. **Install dependencies:**
