@@ -10,7 +10,7 @@
 ## 📌 Overview
 This capstone project implements an end-to-end Machine Learning regression pipeline to estimate residential property prices across six Navi Mumbai nodes (**Kharghar, Airoli, Vashi, Nerul, Panvel, Belapur**) based on property size, bedrooms, bathrooms, location, and age. The best-performing pipeline is serialized with `joblib` and served through an interactive **Streamlit** web application.
 
-- **Live App:** [Streamlit Community Cloud (Deploy Link Placeholder)](https://share.streamlit.io/)
+- **Live App:** [Streamlit Community Cloud App](https://ml-major-project-ubezyxayqfl8txrftjbsbg.streamlit.app/)
 - **Executive Report:** [Project_Report.pdf](Project_Report.pdf)
 
 ---
