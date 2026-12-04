@@ -16,6 +16,7 @@
 - **Live Interactive Web App:** [https://ml-major-project-ubezyxayqfl8txrftjbsbg.streamlit.app/](https://ml-major-project-ubezyxayqfl8txrftjbsbg.streamlit.app/)
 - **1-Page Executive PDF Report:** [Project_Report.pdf](Project_Report.pdf) ([Markdown source](Project_Report.md))
 - **Full Training & EDA Notebook:** [model_training.ipynb](model_training.ipynb)
+- **Complete ML Study Guide (Basic → Advanced):** [ML_Complete_Notes.md](ML_Complete_Notes.md) *(8 Modules, Formulas, Code & Top 25 Viva Q&A)*
 
 ---
 
@@ -230,6 +231,7 @@ ML-Major-Project/
 ├── requirements.txt         # Clean Streamlit Community Cloud runtime dependencies
 ├── Project_Report.md        # 1-page executive report source (Markdown)
 ├── Project_Report.pdf       # Formatted 1-page executive report (PDF)
+├── ML_Complete_Notes.md     # Complete ML study guide (Basic to Advanced + 25 Viva Q&A)
 ├── screenshots/             # Automated high-resolution Streamlit UI screenshots
 ├── .gitignore               # Python/macOS ignores (keeps model, dataset, PDF, screenshots)
 └── README.md                # Full project & ML concepts documentation
