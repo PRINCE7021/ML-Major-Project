@@ -3,7 +3,7 @@
 > **Author:** Prince Singh ([@PRINCE7021](https://github.com/PRINCE7021))  
 > **Program:** B.Tech CSE (2025–29) · **Course:** Machine Learning Fundamentals  
 > **Institution:** ITM Skills University, Kharghar  
-> **Purpose:** Comprehensive exam, practical viva, and technical interview reference covering Supervised, Unsupervised, Ensemble, and Production Machine Learning with `scikit-learn`.
+> **Purpose:** Comprehensive exam and technical reference covering Supervised, Unsupervised, Ensemble, and Production Machine Learning with `scikit-learn`.
 
 ---
 
@@ -44,9 +44,8 @@
   - [7.3 Hyperparameter Tuning (GridSearchCV vs. RandomizedSearchCV)](#73-hyperparameter-tuning-gridsearchcv-vs-randomizedsearchcv)
   - [7.4 Handling Imbalanced Datasets](#74-handling-imbalanced-datasets)
   - [7.5 Model Serialization and Deployment Basics](#75-model-serialization-and-deployment-basics)
-- [Module 8: Quick Cheat Sheet and Top 25 Viva / Interview Q&A](#module-8-quick-cheat-sheet-and-top-25-viva--interview-qa)
+- [Module 8: Quick Cheat Sheet](#module-8-quick-cheat-sheet)
   - [8.1 Master Algorithm Comparison Table](#81-master-algorithm-comparison-table)
-  - [8.2 Top 25 ML Viva and Interview Questions](#82-top-25-ml-viva-and-interview-questions)
 
 ---
 
@@ -548,7 +547,7 @@ loaded_pipeline = joblib.load("house_price_model.pkl")
 
 ---
 
-## Module 8: Quick Cheat Sheet and Top 25 Viva / Interview Q&A
+## Module 8: Quick Cheat Sheet
 
 ### 8.1 Master Algorithm Comparison Table
 
@@ -565,82 +564,3 @@ loaded_pipeline = joblib.load("house_price_model.pkl")
 | **K-Means** | Clustering | Fast, scales well ($O(nKt)$) | Must pre-pick $K$, struggles with non-spherical shapes | **Yes** | `n_clusters`, `init="k-means++"` |
 | **DBSCAN** | Clustering | Arbitrary shapes, detects noise (`-1`) | Struggles with varying cluster densities | **Yes** | `eps`, `min_samples` |
 | **PCA** | Dim. Reduction | Removes multicollinearity, speeds up training | Linear only; components lose human interpretability | **Yes** | `n_components` |
-
----
-
-### 8.2 Top 25 ML Viva and Interview Questions
-
-1. **What is the difference between AI, Machine Learning, and Deep Learning?**  
-   AI is the broad field of building intelligent systems; ML is a subset of AI where systems learn patterns from data; Deep Learning is a subset of ML using multi-layered artificial neural networks to automatically extract hierarchical features from unstructured data (images, audio, text).
-
-2. **Why do we split data into Training, Validation, and Test sets?**  
-   The Training set fits model parameters, the Validation set (or Cross-Validation) tunes hyperparameters and selects models, and the Test set stays completely unseen until the very end to give an unbiased estimate of real-world generalization.
-
-3. **What is Data Leakage, and how do you prevent it?**  
-   Data leakage happens when test/future information leaks into training (e.g., scaling or imputing before `train_test_split`, or using target-derived features). Prevent it by splitting first and fitting all preprocessing inside a Scikit-Learn `Pipeline`.
-
-4. **Explain the Bias-Variance Tradeoff.**  
-   Bias is error from overly simplistic assumptions (underfitting); Variance is sensitivity to small fluctuations in training data (overfitting). Total test error balances both—increasing model complexity lowers bias but raises variance.
-
-5. **When should you use Median instead of Mean imputation?**  
-   Use Median when the numerical feature is skewed or contains outliers, because extreme values pull the Mean strongly whereas the Median remains stable.
-
-6. **Why does Linear Regression fail with Label Encoding on nominal categories, and what is the Dummy Variable Trap?**  
-   Label Encoding assigns arbitrary integers (`0, 1, 2`), tricking linear models into assuming false ordering (`2 > 1 > 0`). One-Hot Encoding solves this, but keeping all $k$ columns causes perfect multicollinearity ($c_1 + \dots + c_k = 1$), known as the Dummy Variable Trap—solved by dropping one column (`drop="first"`) or using regularization.
-
-7. **Why don't Decision Trees or Random Forests require feature scaling?**  
-   Tree splits evaluate monotonic thresholds on one feature at a time ($x_j \le t$). Multiplying or shifting a column by a constant never changes the relative ordering of values, so the exact same split points are chosen.
-
-8. **Compare $L_1$ (Lasso) vs. $L_2$ (Ridge) regularization.**  
-   $L_2$ adds $\lambda \sum w_j^2$, shrinking correlated weights smoothly toward zero without eliminating them. $L_1$ adds $\lambda \sum |w_j|$, whose diamond-shaped constraint pushes weak coefficients to **exact zero**, performing automatic feature selection.
-
-9. **Why is MSE not used as the cost function for Logistic Regression?**  
-   Passing the non-linear Sigmoid function inside MSE creates a **non-convex** loss surface with many local minima, whereas Binary Cross-Entropy (Log-Loss) is **convex**, guaranteeing gradient descent converges to the global minimum.
-
-10. **What is the difference between $R^2$ and Adjusted $R^2$?**  
-    Ordinary $R^2$ never decreases when you add more features—even random noise. Adjusted $R^2$ penalizes the feature count $p$ and increases only if a new feature improves the model more than expected by chance.
-
-11. **When do you prefer MAE over RMSE (or vice versa)?**  
-    Prefer **MAE** when all errors should be weighted linearly and outliers shouldn't dominate. Prefer **RMSE** when large errors are disproportionately dangerous and must be heavily penalized.
-
-12. **How does Random Forest prevent trees from becoming identical?**  
-    Two mechanisms: **Bagging** (each tree trains on a random bootstrap sample with replacement) and **Feature Randomness** (each split only considers a random subset of features, e.g., $\sqrt{p}$).
-
-13. **Explain the core difference between Bagging and Boosting.**  
-    Bagging builds independent deep trees in parallel and averages them to reduce **variance**. Boosting builds shallow trees sequentially where each tree fits the residual errors of prior trees to reduce **bias**.
-
-14. **How do XGBoost, LightGBM, and CatBoost differ?**  
-    XGBoost grows trees depth-wise with exact/histogram splits and explicit $L_1/L_2$ regularization; LightGBM grows trees leaf-wise for maximum speed on massive datasets; CatBoost uses symmetric trees with ordered encoding tailored for categorical features.
-
-15. **Why is Accuracy a bad metric for imbalanced datasets? What should you use instead?**  
-    If 99% of samples are negative, a naive model predicting all zeros gets 99% accuracy while catching zero positives. Use **Precision, Recall, F1-Score, PR-AUC, or ROC-AUC** instead.
-
-16. **Give a real-world example where High Precision matters more than Recall, and vice versa.**  
-    High **Precision** matters in spam filtering or YouTube kids content moderation (false positives block valid emails/videos). High **Recall** matters in cancer screening or fraud detection (missing a true positive is far more costly than an extra manual check).
-
-17. **What does ROC-AUC represent intuitively?**  
-    AUC is the probability that the model assigns a higher predicted score to a randomly chosen positive instance than to a randomly chosen negative instance, across all classification thresholds.
-
-18. **How does the SVM Kernel Trick work?**  
-    Instead of explicitly computing expensive high-dimensional coordinates $\phi(\mathbf{x})$, a kernel function $K(\mathbf{x}_i, \mathbf{x}_j)$ directly computes the dot product $\phi(\mathbf{x}_i)^T \phi(\mathbf{x}_j)$ in original space, enabling non-linear decision boundaries cleanly.
-
-19. **Why is Naive Bayes called "naive", and why does it still work well in text classification?**  
-    It assumes every feature is conditionally independent given the class—rarely true in reality. However, in high-dimensional Bag-of-Words/TF-IDF tasks, class probability rankings remain surprisingly accurate and training is $O(n \cdot p)$.
-
-20. **How do you pick $K$ in K-Means Clustering?**  
-    Use the **Elbow Method** (look for the bend where WCSS reduction slows sharply), the **Silhouette Score** (maximize cohesion vs. separation), and domain requirements.
-
-21. **How does DBSCAN handle outliers differently from K-Means?**  
-    K-Means forces every point into its nearest cluster, pulling centroids toward outliers. DBSCAN only clusters dense regions and labels isolated low-density points as noise (`-1`).
-
-22. **What is PCA, and must features be scaled before running it?**  
-    PCA finds orthogonal directions (Principal Components) of maximum variance via covariance matrix eigendecomposition. Yes, features **must** be standardized (`StandardScaler`) first; otherwise a large-scale variable like `Area_SqFt` dominates variance simply due to its units.
-
-23. **Compare `GridSearchCV` and `RandomizedSearchCV`.**  
-    `GridSearchCV` tests every possible combination in a discrete grid (thorough but exponential cost). `RandomizedSearchCV` samples a fixed budget `n_iter` from distributions, finding near-optimal hyperparameters much faster when only a few parameters matter most.
-
-24. **How does SMOTE work, and what mistake do beginners make with it?**  
-    SMOTE creates synthetic minority points by interpolating between a minority sample and its nearest minority neighbors. **Common mistake:** applying SMOTE *before* train-test split or cross-validation, which leaks synthetic near-duplicates into validation folds and inflates scores.
-
-25. **Why should you save a Scikit-Learn `Pipeline` with `joblib` instead of just saving the model?**  
-    Saving the full `Pipeline` bundles imputation, scaling, and encoding together with the model, guaranteeing identical transformations at inference time and eliminating train-serving skew.
